@@ -1,0 +1,370 @@
+{
+ "kind": "demo",
+ "capturedAt": "2026-12-10T23:18:43.095Z",
+ "generatedBy": "scripts/build-demo-flights.mjs",
+ "attribution": [
+  "SYNTHETIC DATA - not real flights."
+ ],
+ "flights": [
+  {
+   "id": "demo:DEMO101",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO101",
+   "flightNumber": "DX101",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": 53.0552,
+    "lng": -34.8843
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 260,
+   "distanceKm": null,
+   "origin": {
+    "iata": "LHR",
+    "icao": "EGLL",
+    "name": "London Heathrow Airport",
+    "city": "London",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "lat": 51.4707,
+    "lng": -0.4599
+   },
+   "destination": {
+    "iata": "JFK",
+    "icao": "KJFK",
+    "name": "John F. Kennedy International Airport",
+    "city": "New York",
+    "country": "United States",
+    "countryCode": "US",
+    "lat": 40.6394,
+    "lng": -73.7793
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.4,
+    "fractionAlong": 0.42,
+    "routeKm": 5540,
+    "corroboratedBy": []
+   }
+  },
+  {
+   "id": "demo:DEMO102",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO102",
+   "flightNumber": "DX102",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": -17.6814,
+    "lng": 125.2593
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 130,
+   "distanceKm": null,
+   "origin": {
+    "iata": "SIN",
+    "icao": "WSSS",
+    "name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "countryCode": "SG",
+    "lat": 1.3502,
+    "lng": 103.994
+   },
+   "destination": {
+    "iata": "SYD",
+    "icao": "YSSY",
+    "name": "Sydney Kingsford Smith International Airport",
+    "city": "Sydney (Mascot)",
+    "country": "Australia",
+    "countryCode": "AU",
+    "lat": -33.9461,
+    "lng": 151.177
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.1,
+    "fractionAlong": 0.5,
+    "routeKm": 6293,
+    "corroboratedBy": []
+   }
+  },
+  {
+   "id": "demo:DEMO103",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO103",
+   "flightNumber": "DX103",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": 26.7852,
+    "lng": 62.8222
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 79,
+   "distanceKm": null,
+   "origin": {
+    "iata": "DXB",
+    "icao": "OMDB",
+    "name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "countryCode": "AE",
+    "lat": 25.2498,
+    "lng": 55.371
+   },
+   "destination": {
+    "iata": "DEL",
+    "icao": "VIDP",
+    "name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "countryCode": "IN",
+    "lat": 28.5556,
+    "lng": 77.0952
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.3,
+    "fractionAlong": 0.35,
+    "routeKm": 2182,
+    "corroboratedBy": []
+   }
+  },
+  {
+   "id": "demo:DEMO104",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO104",
+   "flightNumber": "DX104",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": -29.4552,
+    "lng": -59.2709
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 245,
+   "distanceKm": null,
+   "origin": {
+    "iata": "GRU",
+    "icao": "SBGR",
+    "name": "São Paulo/Guarulhos–Governor André Franco Montoro International Airport",
+    "city": "São Paulo",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "lat": -23.4313,
+    "lng": -46.47
+   },
+   "destination": {
+    "iata": "SCL",
+    "icao": "SCEL",
+    "name": "Comodoro Arturo Merino Benítez International Airport",
+    "city": "Santiago",
+    "country": "Chile",
+    "countryCode": "CL",
+    "lat": -33.3903,
+    "lng": -70.7947
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.2,
+    "fractionAlong": 0.55,
+    "routeKm": 2615,
+    "corroboratedBy": []
+   }
+  },
+  {
+   "id": "demo:DEMO105",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO105",
+   "flightNumber": "DX105",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": 44.9761,
+    "lng": -145.9223
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 288,
+   "distanceKm": null,
+   "origin": {
+    "iata": "LAX",
+    "icao": "KLAX",
+    "name": "Los Angeles International Airport",
+    "city": "Los Angeles",
+    "country": "United States",
+    "countryCode": "US",
+    "lat": 33.9425,
+    "lng": -118.408
+   },
+   "destination": {
+    "iata": "HND",
+    "icao": "RJTT",
+    "name": "Tokyo Haneda International Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "countryCode": "JP",
+    "lat": 35.5497,
+    "lng": 139.787
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.1,
+    "fractionAlong": 0.3,
+    "routeKm": 8812,
+    "corroboratedBy": []
+   }
+  },
+  {
+   "id": "demo:DEMO106",
+   "kind": "demo",
+   "capturedAt": "2026-12-10T23:18:43.095Z",
+   "source": {
+    "positions": "synthetic",
+    "route": "synthetic"
+   },
+   "attribution": [
+    "SYNTHETIC DEMO FLIGHT - fictional callsign and position, not a real aircraft. For offline UI testing only."
+   ],
+   "callsign": "DEMO106",
+   "flightNumber": "DX106",
+   "airline": {
+    "name": "Demo Air (fictional)",
+    "iata": "DX",
+    "icao": "DMO"
+   },
+   "aircraft": {
+    "icaoType": null,
+    "description": null,
+    "registration": null
+   },
+   "position": {
+    "lat": -11.2813,
+    "lng": 33.665
+   },
+   "altitudeFt": 36000,
+   "groundSpeedKt": 450,
+   "headingDeg": 18,
+   "distanceKm": null,
+   "origin": {
+    "iata": "JNB",
+    "icao": "FAOR",
+    "name": "O.R. Tambo International Airport",
+    "city": "Johannesburg",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "lat": -26.1401,
+    "lng": 28.2468
+   },
+   "destination": {
+    "iata": "NBO",
+    "icao": "HKJK",
+    "name": "Jomo Kenyatta International Airport",
+    "city": "Nairobi",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "lat": -1.3189,
+    "lng": 36.9282
+   },
+   "routeCheck": {
+    "method": "synthetic-great-circle",
+    "crossTrackKm": 0,
+    "headingDeltaDeg": 0.2,
+    "fractionAlong": 0.6,
+    "routeKm": 2912,
+    "corroboratedBy": []
+   }
+  }
+ ]
+}

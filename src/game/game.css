@@ -1,0 +1,61 @@
+/* Minimal spatial UI: small floating glass labels, nothing that covers the Earth or the hands. */
+#game { position: fixed; inset: 0; z-index: 6; pointer-events: none; font: 13px/1.4 -apple-system, "Inter", system-ui, sans-serif; color: #fff; --glass: rgba(10,16,26,.72); }
+#game[hidden] { display: none; }
+#game .glass { background: var(--glass); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; }
+#game button, #game input { pointer-events: auto; font: inherit; color: inherit; }
+#game button { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 9px 18px; cursor: pointer; min-height: 40px; touch-action: manipulation; }
+#game button:hover { background: rgba(255,255,255,.24); }
+#game button.primary { background: rgba(80,170,255,.35); border-color: rgba(140,200,255,.7); }
+#game button:disabled { opacity: .5; cursor: default; }
+#g-mode { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 7; display: flex; gap: 2px; padding: 3px; pointer-events: auto; border-radius: 999px; }
+#g-mode button { padding: 5px 12px; min-height: 30px; border: 0; background: transparent; font-size: 12px; opacity: .65; }
+#g-mode button.on { background: rgba(255,255,255,.22); opacity: 1; }
+#g-question { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .01em; text-shadow: 0 1px 6px rgba(0,0,0,.8); white-space: nowrap; transition: opacity .4s; }
+#g-question small { display: block; font-size: 11px; font-weight: 400; opacity: .8; letter-spacing: .04em; margin-top: 2px; }
+#g-score { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); text-align: right; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+#g-score b { font-size: 18px; display: block; }
+#g-score span { font-size: 11px; opacity: .75; letter-spacing: .05em; }
+#g-score b.bump { animation: bump .6s ease-out; }
+@keyframes bump { 0% { transform: scale(1.25); color: #9fe0ff; } 100% { transform: scale(1); } }
+#g-clues { position: absolute; top: max(60px, calc(env(safe-area-inset-top) + 46px)); left: max(14px, env(safe-area-inset-left)); padding: 9px 12px; min-width: 150px; max-width: 220px; font-size: 12px; animation: fadein .5s; }
+#g-clues .title { font-size: 14px; font-weight: 600; }
+#g-clues .row { display: flex; justify-content: space-between; gap: 10px; opacity: .92; }
+#g-clues .row span:first-child { opacity: .6; }
+#g-clues .tag { display: inline-block; font-size: 10px; letter-spacing: .08em; padding: 1px 7px; border-radius: 999px; margin-bottom: 4px; border: 1px solid currentColor; }
+#g-clues .tag.live { color: #6ff0a0; } #g-clues .tag.recorded { color: #ffd479; } #g-clues .tag.demo { color: #ff9a9a; }
+#g-clues .note { margin-top: 5px; font-size: 11px; opacity: .75; }
+#g-bottom { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(92vw, 520px); text-align: center; }
+#g-hint { font-size: 12px; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.9); min-height: 16px; }
+#g-panel { padding: 12px 16px; width: 100%; animation: fadein .4s; }
+#g-panel h3 { margin: 0 0 4px; font-size: 15px; }
+#g-panel .route { font-size: 15px; font-weight: 600; }
+#g-panel .sub { font-size: 12px; opacity: .75; }
+#g-panel .pts { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+#g-panel .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+#g-panel .legend { display: flex; gap: 14px; justify-content: center; font-size: 11px; opacity: .85; margin-top: 4px; }
+#g-panel .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+#g-panel .err { color: #ffb4b4; }
+#g-search { width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); outline: none; }
+#g-results { list-style: none; margin: 6px 0 0; padding: 0; text-align: left; max-height: 150px; overflow: auto; pointer-events: auto; }
+#g-results li { padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+#g-results li:hover, #g-results li.sel { background: rgba(255,255,255,.16); }
+#g-results li small { opacity: .65; margin-left: 6px; }
+#g-final { width: 100%; text-align: left; font-variant-numeric: tabular-nums; font-size: 12px; max-height: 38vh; overflow: auto; }
+#g-final .r { display: grid; grid-template-columns: 18px 1fr auto auto; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+#g-final .r span:nth-child(3) { opacity: .7; } #g-final .r span:last-child { font-weight: 600; text-align: right; }
+#g-panel .big { font-size: 30px; font-weight: 700; text-align: center; }
+#g-ring { position: fixed; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 7; }
+#g-ring circle { fill: none; stroke-linecap: round; }
+#g-ring .bg { stroke: rgba(255,255,255,.25); stroke-width: 3; }
+#g-ring .fg { stroke: #7fd4ff; stroke-width: 4; filter: drop-shadow(0 0 4px rgba(127,212,255,.9)); }
+#g-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px), (max-height: 520px) {
+  #g-question { font-size: 14px; top: max(8px, env(safe-area-inset-top)); }
+  #g-clues { top: max(46px, calc(env(safe-area-inset-top) + 36px)); font-size: 11px; max-width: 170px; padding: 6px 9px; }
+  #g-score { padding: 5px 9px; } #g-score b { font-size: 15px; }
+  #g-panel { padding: 9px 12px; } #g-panel .pts { font-size: 22px; }
+  #g-mode { bottom: auto; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); }
+  #g-clues { top: max(74px, calc(env(safe-area-inset-top) + 64px)); }
+}
+@media (prefers-reduced-motion: reduce) { #game *, #g-ring { animation: none !important; transition: none !important; } }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesture Earth</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <div id="globe"></div>
+    <canvas id="labels"></canvas>
+    <div id="notice" hidden></div>
+    <div id="street"></div>
+    <div id="street-ind"></div>
+    <div id="street-attr"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i><div id="geo"></div></div>
+    <div id="attribution"></div>
+    <div id="data-attr">Places © GeoNames (CC BY 4.0) · Boundaries © Natural Earth · Local names © OpenStreetMap contributors</div>
+    <canvas id="debug-canvas" hidden></canvas>
+    <pre id="debug" hidden></pre>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
