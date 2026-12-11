@@ -171,17 +171,24 @@ function videoToScreen(nx, ny) {
 
 /* ---------------------------------------------------------------- Mouse fallback (no camera, or just for fun) */
 const mouse = { down: false, x: 0, y: 0, dx: 0, dy: 0 };
+const pts = new Map(); let pinchD = 0;
+const pinchDist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 globeEl.addEventListener('pointerdown', (e) => {
   summon({ viaMouse: true });
   globeEl.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) { pinchD = pinchDist(); mouse.down = false; return; }   // two fingers: pinch zoom, no drag
   Object.assign(mouse, { down: true, x: e.clientX, y: e.clientY, dx: 0, dy: 0 });
 });
 globeEl.addEventListener('pointermove', (e) => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size >= 2) { const d = pinchDist(); if (pinchD > 0 && d > 0) T.zoom = clamp(T.zoom * (d / pinchD), CFG.zoomMin, CFG.zoomMax); pinchD = d; return; }
   if (!mouse.down) return;
   mouse.dx += e.clientX - mouse.x; mouse.dy += e.clientY - mouse.y;
   mouse.x = e.clientX; mouse.y = e.clientY;
 });
-globeEl.addEventListener('pointerup', () => { mouse.down = false; });
+const endPtr = (e) => { pts.delete(e.pointerId); mouse.down = false; pinchD = 0; };
+globeEl.addEventListener('pointerup', endPtr); globeEl.addEventListener('pointercancel', endPtr);
 globeEl.addEventListener('dblclick', () => gc.unlock());
 addEventListener('keydown', (e) => { if (e.key === 'u' || e.key === 'U') gc.unlock(); });
 addEventListener('wheel', (e) => { summon({ viaMouse: true }); T.zoom = clamp(T.zoom * Math.exp(-e.deltaY * (TILED ? 0.003 : 0.002)), CFG.zoomMin, CFG.zoomMax); }, { passive: true });
@@ -194,7 +201,10 @@ addEventListener('keydown', (e) => { if (e.key === 'd' || e.key === 'D') setDebu
 addEventListener('resize', () => { if (!TILED) globe.width(innerWidth).height(innerHeight); });
 
 /* ---------------------------------------------------------------- Hand tracking (local, in-browser) */
-let tracking = 'loading';
+// Phones and tablets are touch only: no camera, hand tracking or gestures (?cv forces them on, for testing).
+const NO_CV = !params.has('cv') && typeof matchMedia === 'function' && matchMedia('(pointer: coarse) and (hover: none)').matches;
+if (NO_CV) document.body.classList.add('no-cv');
+let tracking = NO_CV ? 'off' : 'loading';
 let gameHook = null;                       // set once the (lazily loaded) game module is ready; null = pure Explore
 const diag = new Diag();
 window.__diag = diag;       // __diag.export() downloads the session recording; also press E
@@ -225,7 +235,7 @@ const tracker = new HandTracker({
     perf.det += (performance.now() - c0 - perf.det) * 0.05;      // gesture-controller CPU per result (ms)
   },
 });
-tracker.start().then(() => { tracking = 'ready'; }).catch((err) => {
+(NO_CV ? Promise.resolve().then(() => { tracking = 'off'; summon({ viaMouse: true }); }) : tracker.start().then(() => { tracking = 'ready'; })).catch((err) => {
   console.warn('Hand tracking unavailable:', err);
   tracking = 'failed';
   notice.textContent = 'Camera unavailable · click to summon Earth';
@@ -420,7 +430,7 @@ function frame(now) {
   const a = gc.anchor;
   const dh = videoToScreen(0, 0).pxPerVideoHeight;
   if (!handSeen) {                                         // mouse-only default: middle of the screen
-    goal.r = Math.min(innerWidth, innerHeight) * 0.18; goal.x = innerWidth / 2; goal.y = innerHeight / 2;
+    goal.r = Math.min(innerWidth, innerHeight) * (NO_CV ? 0.3 : 0.18); goal.x = innerWidth / 2; goal.y = innerHeight / 2;
   }
   if (gc.following && a.valid && summonK < 1) {
     const p = videoToScreen(a.x, a.y);

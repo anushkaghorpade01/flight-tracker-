@@ -65,7 +65,7 @@ export class GameUI {
       input.addEventListener('input', () => { const r = g.search(input.value); this.#renderResults(list, r); });
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const r = g.search(input.value); if (r[0]) g.pick(r[0]); } e.stopPropagation(); });
       add(P, el('div', { class: 'row', style: 'margin:0 0 8px' }, el('button', { class: 'primary', onclick: (e) => g.useMyLocation(e.target) }, 'Use my location')), input, list);
-      this.#setHint('…or aim the crosshair and hold a right-hand thumbs-up for one second');
+      this.#setHint(document.body.classList.contains('no-cv') ? '…or drag the Earth to aim the crosshair' : '…or aim the crosshair and hold a right-hand thumbs-up for one second');
     } else if (state === STATE.FINDING) {
       add(this.question, 'Finding a flight…');
       this.findingEl = el('div', { class: 'sub' }, 'Looking for a flight near you…'); add(P, this.findingEl);
@@ -73,7 +73,7 @@ export class GameUI {
       this.#renderClues(v.clues);
       add(this.question, 'Where is this plane going?', el('small', {}, 'Aim the crosshair at your guess'));
       add(P, el('div', { class: 'row', style: 'margin:0' }, el('button', { class: 'primary', onclick: () => g.submit() }, 'Submit guess')));
-      this.#setHint(state === STATE.CONFIRMING ? 'Hold still…' : 'Hold a right-hand thumbs-up for 1 s to lock in (or press Space)');
+      this.#setHint(state === STATE.CONFIRMING ? 'Hold still…' : document.body.classList.contains('no-cv') ? 'Drag the Earth to aim the crosshair, pinch to zoom, then tap Submit guess' : 'Hold a right-hand thumbs-up for 1 s to lock in (or press Space)');
     } else if (state === STATE.REVEALING) {
       this.#renderClues(v.clues, true);
       add(this.question, 'Revealing…');
